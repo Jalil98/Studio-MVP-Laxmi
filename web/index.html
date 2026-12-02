@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Alur - Manajemen Foto Produk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=22">
+</head>
+<body>
+<!-- Splash: aktifkan sebelum halaman tampil supaya card tidak sempat berkedip -->
+<script>
+(function(){
+  var b = document.body;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  b.classList.add('sedang-splash', 'splash-dipakai', 'tahan-kartu', 'tahan-tokoh', 'sembunyi-logo');
+  // Pengaman: kalau app.js gagal dimuat, splash tetap hilang sendiri
+  setTimeout(function(){
+    if (!b.classList.contains('sedang-splash')) return;
+    b.classList.remove('sedang-splash', 'tahan-kartu', 'tahan-tokoh', 'sembunyi-logo');
+  }, 7000);
+})();
+</script>
+
+<!-- Splash logo Laxmi (logika di app.js, bagian SPLASH LOGO) -->
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-isi">
+    <div class="splash-cincin"></div>
+    <div class="splash-bingkai" id="splashBingkai">
+      <img src="img/laxmi.jpeg" alt="" class="splash-logo" id="splashLogo">
+    </div>
+    <div class="splash-teks">STUDIO ALUR</div>
+  </div>
+</div>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <!-- Maskot panda: kepala & mata mengikuti cursor (logika di app.js, bagian MASKOT KUCING) -->
+    <div class="login-cat" id="loginCat" aria-hidden="true">
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="catClipL"><circle cx="94" cy="102" r="18"/></clipPath>
+          <clipPath id="catClipR"><circle cx="146" cy="102" r="18"/></clipPath>
+        </defs>
+        <g stroke="#5A524B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Bahu hitam & dasi kupu-kupu emas -->
+          <path d="M78 182 L84 148 Q120 138 156 148 L162 182 Z" fill="#1E1B19"/>
+          <path d="M100 160 L120 170 L100 180 Z M140 160 L120 170 L140 180 Z" fill="#D4AF37" stroke="#9A7A1E" stroke-width="1.5"/>
+          <circle cx="120" cy="170" r="5" fill="#B8922A" stroke="#9A7A1E" stroke-width="1.5"/>
+
+          <!-- Kepala (diputar oleh JS) -->
+          <g id="catHead">
+            <g class="panda-telinga" data-cx="62" data-cy="58" data-arah="-1">
+              <circle cx="62" cy="54" r="22" fill="#1E1B19"/>
+              <circle cx="62" cy="54" r="11" fill="#3A3532" stroke="none"/>
+            </g>
+            <g class="panda-telinga" data-cx="178" data-cy="58" data-arah="1">
+              <circle cx="178" cy="54" r="22" fill="#1E1B19"/>
+              <circle cx="178" cy="54" r="11" fill="#3A3532" stroke="none"/>
+            </g>
+            <ellipse cx="120" cy="106" rx="70" ry="60" fill="#F7F4EE"/>
+            <ellipse class="panda-pipi" cx="72" cy="128" rx="10" ry="6" fill="#F29B9B" opacity=".4" stroke="none"/>
+            <ellipse class="panda-pipi" cx="168" cy="128" rx="10" ry="6" fill="#F29B9B" opacity=".4" stroke="none"/>
+            <ellipse cx="120" cy="131" rx="28" ry="19" fill="#FFFFFF" stroke="none"/>
+
+            <!-- Bercak mata hitam khas panda -->
+            <ellipse cx="91" cy="104" rx="26" ry="29" fill="#1E1B19" transform="rotate(28 91 104)" stroke="none"/>
+            <ellipse cx="149" cy="104" rx="26" ry="29" fill="#1E1B19" transform="rotate(-28 149 104)" stroke="none"/>
+
+            <!-- Mata kiri -->
+            <circle class="cat-eye" cx="94" cy="102" r="19" fill="#FFF8EE" stroke-width="2"/>
+            <g clip-path="url(#catClipL)" stroke="none">
+              <g class="cat-iris">
+                <circle cx="94" cy="102" r="14" fill="#3A2218"/>
+                <circle cx="94" cy="102" r="8" fill="#0E0807"/>
+                <circle cx="89" cy="96" r="4.5" fill="#fff"/>
+                <circle cx="99" cy="107" r="2" fill="#fff"/>
+              </g>
+              <rect class="cat-lid" x="74" y="82" width="40" height="40" fill="#1E1B19"/>
+            </g>
+
+            <!-- Mata kanan -->
+            <circle class="cat-eye" cx="146" cy="102" r="19" fill="#FFF8EE" stroke-width="2"/>
+            <g clip-path="url(#catClipR)" stroke="none">
+              <g class="cat-iris">
+                <circle cx="146" cy="102" r="14" fill="#3A2218"/>
+                <circle cx="146" cy="102" r="8" fill="#0E0807"/>
+                <circle cx="141" cy="96" r="4.5" fill="#fff"/>
+                <circle cx="151" cy="107" r="2" fill="#fff"/>
+              </g>
+              <rect class="cat-lid" x="126" y="82" width="40" height="40" fill="#1E1B19"/>
+            </g>
+
+            <!-- Hidung & mulut (mulut "o" digerakkan suara oleh JS) -->
+            <ellipse cx="120" cy="122" rx="10" ry="7" fill="#1E1B19" stroke-width="1"/>
+            <ellipse cx="117" cy="120" rx="3" ry="1.8" fill="#6A625D" stroke="none"/>
+            <path d="M120 129 L120 134" fill="none" stroke-width="2"/>
+            <path class="cat-mulut-tutup" d="M110 134 Q115 140 120 134 Q125 140 130 134" fill="none" stroke-width="2"/>
+            <ellipse class="panda-mulut" cx="120" cy="141" rx="5" ry="0" fill="#7A2E2A" stroke-width="1.8" opacity="0"/>
+          </g>
+
+          <!-- Tangan, bertumpu di tepi card (menutup mata saat isi password) -->
+          <g class="cat-paw cat-paw-l">
+            <ellipse cx="84" cy="184" rx="21" ry="13" fill="#1E1B19"/>
+            <ellipse cx="84" cy="187" rx="9" ry="5" fill="#5A5450" stroke="none"/>
+          </g>
+          <g class="cat-paw cat-paw-r">
+            <ellipse cx="156" cy="184" rx="21" ry="13" fill="#1E1B19"/>
+            <ellipse cx="156" cy="187" rx="9" ry="5" fill="#5A5450" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-center">
+      <img src="img/laxmi.jpeg" alt="Logo Studio Alur" class="app-logo">
+      <h1>Studio Alur</h1>
+      <span class="sub">MANAJEMEN FOTO PRODUK - MVP</span>
+    </div>
+    <p class="login-lead">Masuk sesuai posisi Anda. Tampilan dan aksi yang muncul akan mengikuti peran akun ini.</p>
+    <div class="field"><label>Username</label><input type="text" id="loginUser" placeholder="Username Anda" autocomplete="off"></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()"></div>
+    <div id="loginError" class="login-error"></div>
+    <button class="btn btn-primary btn-block" onclick="doLogin()">Masuk</button>
+    <p class="login-hint">Cukup ketik username, tanpa @domain</p>
+    <div class="demo-accounts" id="demoAccounts"></div>
+  </div>
+</div>
+
+<!-- Main App Root -->
+<div id="appRoot" style="display:none;">
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/laxmi.jpeg" alt="Logo Studio Alur" class="app-logo-small">
+      <div>
+        <h1>Studio Alur</h1>
+        <span class="sub" id="versiApp">MANAJEMEN FOTO PRODUK - MVP</span>
+      </div>
+    </div>
+    <nav class="view-tabs" id="viewTabs">
+      <button class="tab active" data-view="papan" onclick="gantiTampilan('papan')">Papan Alur</button>
+      <button class="tab" data-view="arsip" onclick="gantiTampilan('arsip')">Arsip Folder</button>
+    </nav>
+    <div class="role-picker" id="userBadge"></div>
+  </header>
+
+  <main>
+    <!-- Panel kiri khusus Admin (disembunyikan untuk role lain) -->
+    <aside id="actionPanel" hidden>
+      <h2>Input Produk Baru</h2>
+      <p class="hint">Produk baru otomatis masuk ke papan Belum Foto.</p>
+      <div class="field"><label>Nama Produk</label><input type="text" id="fNama" placeholder="cth. Jas Wol Navy"></div>
+      <div class="field"><label>Kategori</label><select id="fKategori"><option value="">Pilih kategori</option></select></div>
+      <div class="field"><label>Jumlah (pcs)</label><input type="number" id="fQty" value="1" min="1"></div>
+      <div class="field">
+        <label>Foto Referensi (opsional)</label>
+        <div class="file-btn-row">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="triggerCameraCapture()">📷 Kamera</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="triggerFilePicker()">📂 Pilih File</button>
+        </div>
+        <input type="file" id="fFotoRefCamera" accept="image/*" capture="environment" style="display:none" onchange="onFotoRefSelected(this)">
+        <input type="file" id="fFotoRef" accept="image/*" style="display:none" onchange="onFotoRefSelected(this)">
+        <div id="fotoRefPreviewName" class="hint" style="margin-top:4px;"></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="submitProduk(this)">Simpan ke Belum Foto</button>
+      <div id="kelolaKategori" class="kelola-kategori"></div>
+    </aside>
+
+    <!-- Tampilan 1: Papan alur (pekerjaan yang sedang berjalan) -->
+    <section class="board" id="papanView">
+      <div class="board-head">
+        <h2>Papan alur produk</h2>
+        <span id="totalCount"></span>
+      </div>
+      <div class="search-row">
+        <input type="search" id="cariPapan" class="search-input" placeholder="Cari nama produk, kode (FRM-012), atau kategori..." oninput="renderBoard()">
+      </div>
+      <div id="statsRow"></div>
+      <div class="columns" id="columns"></div>
+    </section>
+
+    <!-- Tampilan 2: Arsip per folder kategori -->
+    <section class="board" id="arsipView" style="display:none;">
+      <div class="board-head">
+        <h2 id="arsipJudul">Arsip folder</h2>
+        <span id="arsipCount"></span>
+      </div>
+      <div class="search-row">
+        <input type="search" id="cariArsip" class="search-input" placeholder="Cari di semua folder: nama produk, kode, atau kategori..." oninput="renderArsip()">
+        <select id="filterPeriode" class="search-select" onchange="renderArsip()">
+          <option value="semua">Semua waktu</option>
+          <option value="7">7 hari terakhir</option>
+          <option value="30">30 hari terakhir</option>
+          <option value="bulan">Bulan ini</option>
+          <option value="90">3 bulan terakhir</option>
+        </select>
+      </div>
+      <div id="arsipIsi"></div>
+    </section>
+  </main>
+
+  <div id="modalRoot"></div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js?v=22"></script>
+<script src="app.js?v=22"></script>
+</body>
+</html>

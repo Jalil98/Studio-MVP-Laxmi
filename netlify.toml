@@ -1,0 +1,5 @@
+# Netlify hanya mempublikasikan folder "web".
+# Folder sql/, docs/, scripts/ tidak ikut tampil di internet.
+[build]
+  publish = "web"
+  command = "sh scripts/buat-config.sh"

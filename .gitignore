@@ -1,0 +1,36 @@
+# ============================================================
+# STUDIO ALUR - file yang TIDAK BOLEH masuk GitHub
+# ============================================================
+
+# Kunci & konfigurasi Supabase (dibuat dari config.example.js)
+web/config.js
+config.js
+
+# File rahasia / environment
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.key
+*.pem
+
+# Ekspor data & cadangan database (bisa berisi data pribadi tim)
+*.csv
+*.dump
+*.backup
+backup/
+ekspor/
+
+# Catatan pribadi
+CATATAN-PRIBADI*
+token*.txt
+
+# Sistem & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+.netlify/
